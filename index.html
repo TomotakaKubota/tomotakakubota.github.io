@@ -5,11 +5,30 @@
     <meta charset="UTF-8">
     <title>Tomotaka Kubota</title>
     <link rel="icon" href="./content_photos/logo.ico">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem('theme');
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+            document.documentElement.dataset.theme = savedTheme || systemTheme;
+        })();
+    </script>
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 <header>
+    <button class="theme-toggle" type="button" aria-label="ダークモードに切り替える" aria-pressed="false">
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/>
+        </svg>
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/>
+        </svg>
+    </button>
     <div class="profile">
         <!-- <img class="mypicture" src="./content_photos/logo.jpeg" alt="My Picture" width="200" height="200"> -->
         <h3>
@@ -27,11 +46,10 @@
 <h2 class="section_title">Research Interest Topics</h2>
     <ul id="research_interest">    
         <li>Natural Language Processing (NLP) / 自然言語処理</li>
-        <li>Reading Comprehension / 読解 </li>
-        <li>NLP for Education / 教育応用 </li>
-        <li>Writing Support / 執筆支援 </li>
-        <li>Discourse / 談話 </li>
         <li>Natural Language Understanding / 自然言語理解 </li>
+        <li>Writing Support / 執筆支援 </li>
+        <li>NLP for Education / 教育応用 </li>
+        <li>Discourse / 談話 </li>
     </ul>
 
 
@@ -112,5 +130,28 @@
         
     </center>
 </footer>
+<script>
+    (() => {
+        const root = document.documentElement;
+        const toggle = document.querySelector('.theme-toggle');
+
+        const updateToggle = () => {
+            const isDark = root.dataset.theme === 'dark';
+            toggle.setAttribute('aria-pressed', String(isDark));
+            toggle.setAttribute(
+                'aria-label',
+                isDark ? 'ライトモードに切り替える' : 'ダークモードに切り替える'
+            );
+        };
+
+        toggle.addEventListener('click', () => {
+            root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme', root.dataset.theme);
+            updateToggle();
+        });
+
+        updateToggle();
+    })();
+</script>
 </body>
 </html>
